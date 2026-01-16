@@ -1,0 +1,22 @@
+<view class="container">
+  <block wx:for="{{groups}}" wx:key="title">
+    <view class="group-section">
+      <view class="group-header">
+        <view class="group-bar"></view>
+        <view class="group-title">{{item.title}}</view>
+      </view>
+      
+      <view class="group-card">
+        <block wx:for="{{item.items}}" wx:key="key" wx:for-item="item2">
+          <view class="topic-row">
+            <view class="topic-info">
+              <view class="topic-name">{{item2.name}}</view>
+              <view class="topic-example">例题：{{item2.example}}</view>
+            </view>
+            <button class="start-btn" size="mini" bindtap="start" data-key="{{item2.key}}">开始练习</button>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

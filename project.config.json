@@ -1,0 +1,12 @@
+{
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true
+  },
+  "appid": "touristappid",
+  "projectname": "加减乘除天天练",
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {}
+}

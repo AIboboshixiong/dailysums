@@ -1,0 +1,73 @@
+<view class="container practice-container">
+  <!-- Top Bar -->
+  <view class="top-bar">
+    <view class="progress-pill">{{index + 1}} / {{total}}</view>
+    <view class="timer-pill">{{timeStr}}</view>
+  </view>
+
+  <!-- Main Content Area -->
+  <block wx:if="{{!isFinished}}">
+    <!-- Question Card -->
+    <view class="question-card">
+      <view class="expr">{{current.expr}}</view>
+      <view class="answer-row">
+        <view class="input-box {{isError ? 'shake' : ''}}">{{input}}</view>
+        <block wx:if="{{answeringState === 'feedback'}}">
+          <view class="mark-icon">{{isError ? '❌' : '✅'}}</view>
+        </block>
+      </view>
+      <block wx:if="{{answeringState === 'feedback'}}">
+        <view class="feedback-actions">
+          <button class="btn-hint" bindtap="hint">提示</button>
+          <button class="btn-next-small" bindtap="nextQuestion">{{index + 1 === total ? '完成测试' : '下一题'}}</button>
+        </view>
+      </block>
+    </view>
+
+    <!-- Keypad Area -->
+    <view class="keypad-area">
+      <view class="hint">
+        {{answeringState === 'answering' ? '答题提示：直接写出数字' : (hintShown ? '已显示正确答案' : '已显示答案：可删除重填或进入下一题')}}
+      </view>
+      <view class="keypad-grid">
+        <block wx:for="{{keys}}" wx:key="*this">
+          <view class="key-btn" hover-class="key-hover" bindtap="tapKey" data-k="{{item}}">{{item}}</view>
+        </block>
+        <view class="key-btn action-btn delete" hover-class="action-hover" bindtap="tapKey" data-k="⌫">⌫</view>
+        <view class="key-btn action-btn confirm" hover-class="action-hover" bindtap="confirm">提交</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- Result View -->
+  <block wx:else>
+    <view class="result-card">
+      <view class="result-icon">🎉</view>
+      <view class="result-title">练习完成</view>
+      
+      <view class="stat-row">
+        <view class="stat-item">
+          <view class="val">{{total}}</view>
+          <view class="label">总题数</view>
+        </view>
+        <view class="stat-item">
+          <view class="val" style="color:#39B54A">{{correctCount}}</view>
+          <view class="label">正确</view>
+        </view>
+        <view class="stat-item">
+          <view class="val" style="color:#FF6F6F">{{wrongCount}}</view>
+          <view class="label">错误</view>
+        </view>
+      </view>
+
+      <view class="time-stat">
+        <text>用时：{{timeStr}}</text>
+      </view>
+
+      <view class="action-row">
+        <button class="btn btn-warning" bindtap="restart">再练一次</button>
+        <button class="btn btn-primary" bindtap="goHome">返回首页</button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,66 @@
+.page-container {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+  padding: 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-scroll {
+  background: white;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+  margin-bottom: 30rpx;
+  flex: 1;
+  overflow: hidden;
+  height: 70vh;
+}
+
+.paper-canvas {
+  width: 100%;
+  background: #fff;
+}
+
+.action-area {
+  display: flex;
+  gap: 20rpx;
+  padding-bottom: 20rpx;
+}
+
+.btn-action {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 6rpx 12rpx rgba(0,0,0,0.1);
+  padding: 0;
+}
+
+.btn-regen {
+  background: linear-gradient(135deg, #FF9966, #FF5E62);
+}
+
+.btn-answer {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+.btn-icon {
+  margin-right: 8rpx;
+  font-size: 32rpx;
+}
+
+.btn-action:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

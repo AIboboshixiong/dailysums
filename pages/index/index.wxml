@@ -1,0 +1,24 @@
+<view class="container">
+  <!-- Top Banner -->
+  <view class="banner-card">
+    <image class="banner-hero" src="/assets/hero.png" mode="aspectFit"></image>
+    <view class="banner-content">
+      <view class="banner-title">加减乘除天天练</view>
+      <view class="banner-desc">添加到我的小程序，使用更方便</view>
+    </view>
+    <view class="banner-close">×</view>
+  </view>
+
+  <!-- Level Grid -->
+  <view class="level-grid">
+    <block wx:for="{{levels}}" wx:key="key">
+      <view class="level-card" style="background: linear-gradient(135deg, {{item.bg}}, {{item.bg}}dd);" bindtap="goLevel" data-key="{{item.key}}">
+        <view class="level-info">
+          <view class="level-name">{{item.name}}</view>
+          <view class="level-desc">{{item.desc}}</view>
+        </view>
+        <image class="level-img" src="/assets/hero.png" mode="aspectFit"></image>
+      </view>
+    </block>
+  </view>
+</view>

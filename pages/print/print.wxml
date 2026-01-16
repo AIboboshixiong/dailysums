@@ -1,0 +1,20 @@
+<view class="page-container">
+  <scroll-view scroll-y class="canvas-scroll">
+    <canvas type="2d" class="paper-canvas" canvas-id="paper" id="paper" style="height: {{paperHeight}}px;"></canvas>
+  </scroll-view>
+
+  <view class="action-area">
+    <button class="btn-action btn-regen" bindtap="regen">
+      <view class="btn-icon">🔄</view>
+      <view>刷新</view>
+    </button>
+    <button class="btn-action btn-answer" bindtap="showAnswer">
+      <view class="btn-icon">👁️</view>
+      <view>{{showAns ? '隐藏' : '答案'}}</view>
+    </button>
+    <button class="btn-action btn-save" bindtap="saveImage">
+      <view class="btn-icon">💾</view>
+      <view>保存</view>
+    </button>
+  </view>
+</view>

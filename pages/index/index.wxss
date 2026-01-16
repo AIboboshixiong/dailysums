@@ -1,0 +1,85 @@
+.container {
+  padding: 16px;
+}
+
+/* Banner */
+.banner-card {
+  background: #F9D64A;
+  color: #5D4037;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(249, 214, 74, 0.3);
+}
+
+.banner-hero {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  margin-right: 12px;
+}
+
+.banner-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.banner-desc {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.banner-close {
+  background: rgba(255,255,255,0.3);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 20px;
+  font-size: 16px;
+}
+
+/* Grid */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.level-card {
+  border-radius: 16px;
+  padding: 20px;
+  height: 100px; /* Fixed height for consistency */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.level-name {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.level-desc {
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+}
+
+.level-img {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 50px;
+  height: 50px;
+  opacity: 0.25;
+}

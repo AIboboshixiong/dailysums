@@ -1,0 +1,87 @@
+<view class="page-container">
+  <!-- Header Section -->
+  <view class="header-card">
+    <view class="topic-icon">📝</view>
+    <view class="topic-info">
+      <view class="topic-title">{{topicName}}</view>
+      <view class="topic-subtitle">自定义练习配置</view>
+    </view>
+  </view>
+
+  <!-- Settings Section -->
+  <view class="settings-group">
+    <view class="group-title">练习设置</view>
+    
+    <view class="setting-item" bindtap="openPicker" data-key="onlineCount">
+      <view class="label-row">
+        <view class="icon">🔢</view>
+        <view class="label">题目数量</view>
+      </view>
+      <view class="picker-val">{{settings.onlineCount}}题 <text class="arrow">></text></view>
+    </view>
+
+    <view class="setting-item" bindtap="openPicker" data-key="scorePos">
+      <view class="label-row">
+        <view class="icon">📐</view>
+        <view class="label">得数位置</view>
+      </view>
+      <view class="picker-val">{{settings.scorePos === 'right' ? '在右边' : '在下方'}} <text class="arrow">></text></view>
+    </view>
+
+    <view class="setting-item" bindtap="openPicker" data-key="autoConfirm">
+      <view class="label-row">
+        <view class="icon">⏱️</view>
+        <view class="label">自动确认</view>
+      </view>
+      <view class="picker-val">{{settings.autoConfirm ? ('开启(' + settings.autoConfirmSec + 's)') : '关闭'}} <text class="arrow">></text></view>
+    </view>
+
+    <view class="setting-item">
+      <view class="label-row">
+        <view class="icon">🔊</view>
+        <view class="label">答题音效</view>
+      </view>
+      <switch color="#39B54A" checked="{{settings.speak}}" bindchange="toggleSpeak" />
+    </view>
+  </view>
+
+  <view class="settings-group">
+    <view class="group-title">打印设置</view>
+    <view class="setting-item" bindtap="openPicker" data-key="printCount">
+      <view class="label-row">
+        <view class="icon">🖨️</view>
+        <view class="label">打印题量</view>
+      </view>
+      <view class="picker-val">{{settings.printCount}}题 <text class="arrow">></text></view>
+    </view>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="action-area">
+    <button class="btn-start" bindtap="goPractice">
+      <view class="btn-icon">▶️</view>
+      <view>开始练习</view>
+    </button>
+    <button class="btn-print" bindtap="goPrint">
+      <view class="btn-icon">📄</view>
+      <view>试卷下载</view>
+    </button>
+  </view>
+
+  <!-- Custom Picker Overlay -->
+  <view class="picker-overlay" wx:if="{{pickerVisible}}" bindtap="closePicker">
+    <view class="picker-container" catchtap="noop">
+      <view class="picker-header">
+        <text>{{pickerTitle}}</text>
+        <view class="close-btn" bindtap="closePicker">✕</view>
+      </view>
+      <scroll-view scroll-y class="picker-content">
+         <block wx:for="{{pickerList}}" wx:key="value">
+           <view class="picker-item" bindtap="onPickerSelect" data-value="{{item.value}}" data-label="{{item.label}}">
+             {{item.label}}
+           </view>
+         </block>
+      </scroll-view>
+    </view>
+  </view>
+</view>
