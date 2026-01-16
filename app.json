@@ -14,13 +14,13 @@
     "backgroundColor": "#F5F7F9"
   },
   "tabBar": {
-    "color": "#888",
-    "selectedColor": "#2E7D32",
+    "color": "#999999",
+    "selectedColor": "#39B54A",
     "backgroundColor": "#FFFFFF",
-    "borderStyle": "black",
+    "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "assets/logo.png", "selectedIconPath": "assets/logo.png" },
-      { "pagePath": "pages/recommend/recommend", "text": "推荐", "iconPath": "assets/logo.png", "selectedIconPath": "assets/logo.png" }
+      { "pagePath": "pages/index/index", "text": "我的首页", "iconPath": "assets/logo.png", "selectedIconPath": "assets/logo.png" },
+      { "pagePath": "pages/recommend/recommend", "text": "应用推荐", "iconPath": "assets/logo.png", "selectedIconPath": "assets/logo.png" }
     ]
   },
   "permission": {
